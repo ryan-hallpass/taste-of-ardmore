@@ -84,7 +84,11 @@
   /* ---------- Intro ---------- */
   .intro { padding: clamp(56px, 8vw, 96px) 0; }
   .intro .wrap { display: grid; gap: clamp(24px, 5vw, 64px); grid-template-columns: 1fr; }
-  @media (min-width: 860px) { .intro .wrap { grid-template-columns: 5fr 7fr; align-items: start; } }
+  @media (min-width: 860px) { .intro .wrap { grid-template-columns: 7fr 5fr; align-items: center; } }
+  .intro .copy { margin-top: clamp(20px, 3vw, 28px); max-width: 38rem; }
+  .feature { display: flex; justify-content: center; }
+  .intro .card p { color: #333; }
+  .intro .card a.fb { color: var(--navy); }
   .intro h2 {
     font-family: var(--heading); color: var(--red); font-weight: 400;
     font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12;
@@ -217,12 +221,15 @@
 
 <section class="intro">
   <div class="wrap">
-    <h2>Every candle has a hometown story.</h2>
-    <div class="copy">
+    <div class="story">
+      <h2>Every candle has a hometown story.</h2>
+      <div class="copy">
       <p>The candles in your gift basket were hand-poured by <strong>Ardmore Candle Co.</strong> and inspired by the restaurants locals love. Places like these are why people put down roots in Ardmore, and why companies choose to grow here too.</p>
       <p>Pull up a chair and meet a few of the local favorites behind the flavor of our downtown.</p>
       <p class="signoff">From all of us in Ardmore, happy holidays.</p>
+      </div>
     </div>
+    <div class="feature" id="feature"></div>
   </div>
 </section>
 
@@ -305,6 +312,12 @@
   // Edit these lists to add, remove, or reorder videos. Facebook `href` must be the
   // canonical facebook.com/<page>/videos/... URL (share links don't embed reliably).
   // LinkedIn videos use `embed` (the post's /embed/feed/update/... URL) plus `href`.
+  const FEATURE_VIDEO = [
+    { label: "The candle maker",
+      name: "Ardmore Candle Co.",
+      blurb: "Every candle tells a piece of Ardmore's story. Meet the makers behind yours, in their historic building downtown.",
+      href: "https://www.facebook.com/ArdmoreDevelopmentAuthority/videos/41715422874711618/" },
+  ];
   const PROJECT_VIDEOS = [
     { name: "Location is everything",
       blurb: "Ardmore's spot on the I-35 corridor between DFW and OKC puts rail and major industrial hubs within easy reach.",
@@ -337,7 +350,7 @@
       card.className = "card";
       card.innerHTML = `
         <div class="meta">
-          <div class="num">${String(i + 1).padStart(2, "0")}</div>
+          <div class="num"></div>
           <h3></h3>
           <p></p>
         </div>
@@ -347,6 +360,7 @@
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
         </div>
         <a class="fb" target="_blank" rel="noopener"></a>`;
+      card.querySelector(".num").textContent = v.label || String(i + 1).padStart(2, "0");
       card.querySelector("h3").textContent = v.name;
       card.querySelector("p").textContent = v.blurb;
       const f = card.querySelector("iframe");
@@ -358,6 +372,7 @@
       container.appendChild(card);
     });
   }
+  renderVideos(FEATURE_VIDEO, document.getElementById("feature"));
   renderVideos(PROJECT_VIDEOS, document.getElementById("project-grid"));
   renderVideos(VIDEOS, document.getElementById("grid"));
 </script>
